@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mustafa Ali Bilal Abdelkhair | IT Profile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#0b1220; --bg2:#0f1b33;
+      --panel:rgba(255,255,255,.07); --panel2:rgba(255,255,255,.10);
+      --border:rgba(255,255,255,.10);
+      --text:#fff; --muted:rgba(255,255,255,.78); --muted2:rgba(255,255,255,.60);
+      --brand:#3b82f6; --brand2:#1e3a8a;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --r:18px; --r2:26px; --max:1120px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: 'Poppins', sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 420px at 20% 10%, rgba(59,130,246,.25), transparent 60%),
+        radial-gradient(900px 420px at 80% 0%, rgba(34,197,94,.18), transparent 55%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+    }
+    body[dir="rtl"]{ font-family:'Cairo', sans-serif; }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--max),92%);margin:0 auto}
+
+    /* Nav */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,18,32,.55);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+    .logo-badge{
+      width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+      background: linear-gradient(135deg,var(--brand),var(--brand2));
+      box-shadow: 0 10px 25px rgba(59,130,246,.25);
+      border:1px solid rgba(255,255,255,.18);
+      flex:0 0 auto;
+    }
+    .logo small{display:block;font-weight:500;opacity:.75;font-size:12px;margin-top:-2px}
+    .links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .links a{
+      font-size:14px;color:var(--muted);
+      padding:10px 12px;border-radius:999px;transition:.25s;
+    }
+    .links a:hover{background:rgba(255,255,255,.08);color:#fff}
+    .btn{
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color:#fff;
+      padding:10px 14px;border-radius:999px;
+      font-weight:600;font-size:14px;cursor:pointer;transition:.25s;
+      display:inline-flex;align-items:center;gap:10px;
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
+    .btn.primary{
+      background: linear-gradient(135deg,var(--brand),var(--brand2));
+      border-color: rgba(255,255,255,.20);
+      box-shadow: 0 12px 28px rgba(59,130,246,.22);
+    }
+    .lang{
+      display:flex;align-items:center;gap:8px;
+      padding:6px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+    }
+    .lang button{
+      border:0;background:transparent;color:var(--muted);cursor:pointer;
+      padding:8px 10px;border-radius:999px;font-weight:700;font-size:12px;
+    }
+    .lang button.active{ background: rgba(255,255,255,.12); color:#fff; }
+
+    /* Hero */
+    header{padding:64px 0 38px}
+    .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid var(--border);border-radius:var(--r2);
+      padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";position:absolute;inset:-2px;
+      background: radial-gradient(500px 250px at 30% 10%, rgba(59,130,246,.35), transparent 65%),
+                  radial-gradient(500px 250px at 90% 30%, rgba(34,197,94,.20), transparent 60%);
+      opacity:.85;pointer-events:none;
+    }
+    .hero-card>*{position:relative}
+    .kicker{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color:var(--muted);font-size:13px;width:fit-content;
+    }
+    .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.15)}
+    h1{margin-top:16px;font-size:46px;line-height:1.06;letter-spacing:-.6px}
+    .subtitle{margin-top:14px;color:var(--muted);font-size:16px;line-height:1.75;max-width:60ch}
+    .hero-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+    .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;color:var(--muted2);font-size:13px}
+    .pill{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+
+    .side{
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--border);border-radius:var(--r2);
+      padding:22px;box-shadow:var(--shadow);
+      display:flex;flex-direction:column;gap:14px;
+    }
+    .side h3{font-size:16px}
+    .side p{color:var(--muted);font-size:13px;line-height:1.6}
+    .quick{display:grid;gap:10px}
+    .q{
+      padding:12px;border-radius:16px;background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      display:flex;gap:10px;align-items:flex-start;
+    }
+    .q b{display:block}
+    .q span{color:var(--muted);font-size:13px;line-height:1.6}
+
+    /* Sections */
+    section{padding:54px 0}
+    .section-title{text-align:center;margin-bottom:26px}
+    .section-title h2{font-size:32px;letter-spacing:-.3px}
+    .section-title p{margin-top:10px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:var(--r);
+      padding:18px;transition:.25s;overflow:hidden;
+    }
+    .card:hover{transform:translateY(-6px);background:var(--panel2)}
+    .card img{
+      width:100%;height:180px;object-fit:cover;border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);
+      margin-bottom:14px;
+    }
+    .card h3{font-size:16px;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:13px;line-height:1.65}
+    .card .mini-action{margin-top:12px}
+
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .panel{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:var(--r);
+      padding:18px;
+    }
+    .list{display:grid;gap:10px;margin-top:10px}
+    .list li{
+      list-style:none;padding:12px 12px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:flex-start;
+    }
+    .list li > span:first-child{
+      width:22px;height:22px;border-radius:8px;flex:0 0 auto;margin-top:1px;
+      display:inline-grid;place-items:center;
+      background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.25);
+    }
+    .list li > span:last-child{
+      flex:1;
+      min-width:0;
+      width:auto;
+      height:auto;
+      margin-top:0;
+      display:block;
+      background:transparent;
+      border:0;
+    }
+
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .link{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);color:var(--muted);font-size:13px;transition:.25s
+    }
+    .link:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateY(-2px)}
+    .contact-value{
+      direction:ltr;
+      unicode-bidi:isolate;
+      display:inline-block;
+      text-align:left;
+    }
+    .hint{color:var(--muted2);font-size:12px;margin-top:10px}
+
+    footer{
+      padding:26px 0;border-top:1px solid var(--border);
+      background: rgba(11,18,32,.55);
+      text-align:center;color:var(--muted2);font-size:13px;
+    }
+
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr}
+      h1{font-size:40px}
+      .two{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .links{display:none}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="logo">
+        <div class="logo-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7.5C4 6.12 5.12 5 6.5 5h11C18.88 5 20 6.12 20 7.5v9c0 1.38-1.12 2.5-2.5 2.5h-11C5.12 19 4 17.88 4 16.5v-9Z" stroke="white" stroke-width="1.7" opacity=".95"/>
+            <path d="M8 9h8M8 12h8M8 15h5" stroke="white" stroke-width="1.7" stroke-linecap="round" opacity=".95"/>
+          </svg>
+        </div>
+        <div>
+          <span data-i18n="name">Mustafa Ali Bilal Abdelkhair</span>
+          <small data-i18n="tag">IT Support | Network | Data Center | Security | Android</small>
+        </div>
+      </div>
+
+      <div class="links">
+        <a href="#expertise" data-i18n="nav_expertise">Core Competencies</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#programming" data-i18n="nav_programming">Experience</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="lang" aria-label="Language switcher">
+          <button id="btnEN" class="active" type="button">EN</button>
+          <button id="btnAR" type="button">AR</button>
+        </div>
+        <a class="btn primary" href="#contact" data-i18n="cta_contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container hero">
+      <div class="hero-card">
+        <div class="kicker"><span class="dot"></span> <span data-i18n="kicker">Dubai, UAE | Valid UAE Work Eligibility | Arabic & English</span></div>
+        <h1 data-i18n="hero_title">Versatile IT Professional<br/>with 4+ years of practical experience.</h1>
+        <p class="subtitle" data-i18n="hero_sub">
+          IT support, network infrastructure, data center operations, ERP systems, and security technologies.
+          Proven ability to maintain enterprise environments and support mission-critical systems.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#expertise" data-i18n="cta_view">View Core Competencies</a>
+          <a class="btn" href="#programming" data-i18n="cta_projects">View Experience</a>
+        </div>
+
+        <div class="meta">
+          <div class="pill" data-i18n="pill_location">📍 Dubai, UAE</div>
+          <div class="pill" data-i18n="pill_mode">🛠️ IT Support Specialist</div>
+          <div class="pill" data-i18n="pill_fast">🔐 Infrastructure & Security Focus</div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <h3 data-i18n="side_title">Professional Summary</h3>
+        <p data-i18n="side_sub">Experienced across healthcare and corporate environments with strong technical execution.</p>
+        <div class="quick">
+          <div class="q"><b data-i18n="q1_t">IT Support & Help Desk</b><span data-i18n="q1_b">Incident handling, troubleshooting, installations, ticket-based support.</span></div>
+          <div class="q"><b data-i18n="q2_t">Networks & Infrastructure</b><span data-i18n="q2_b">LAN configuration, routers, switches, firewalls, structured cabling.</span></div>
+          <div class="q"><b data-i18n="q3_t">Data Center & Security</b><span data-i18n="q3_b">Server monitoring, backups, CCTV and access control operations.</span></div>
+          <div class="q"><b data-i18n="q4_t">Enterprise & Development</b><span data-i18n="q4_b">ERP/Odoo/POS support plus Android and backend fundamentals.</span></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <section id="expertise">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="exp_title">Core Competencies</h2>
+        <p data-i18n="exp_sub">Practical capabilities aligned with enterprise IT operations.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <img src="servers.png" alt="Servers / Data Center">
+          <h3 data-i18n="exp_servers_t">Data Center Operations</h3>
+          <p data-i18n="exp_servers_b">Server monitoring, backup operations, and system performance checks.</p>
+        </div>
+
+        <div class="card">
+          <img src="network.png" alt="Networking">
+          <h3 data-i18n="exp_net_t">Network Configuration</h3>
+          <p data-i18n="exp_net_b">LAN troubleshooting, router/switch support, and connectivity issue resolution.</p>
+        </div>
+
+        <div class="card">
+          <img src="cctv.png" alt="CCTV">
+          <h3 data-i18n="exp_cctv_t">CCTV & Security Systems</h3>
+          <p data-i18n="exp_cctv_b">Installation, surveillance monitoring, and access-control support.</p>
+        </div>
+
+        <div class="card">
+          <img src="programming.png" alt="Programming">
+          <h3 data-i18n="exp_prog_t">ERP & POS Support</h3>
+          <p data-i18n="exp_prog_b">ERP operations, CRM data handling, and POS system support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="skills_title">Technical Skills</h2>
+        <p data-i18n="skills_sub">Systems, tools, and platforms used in daily operations.</p>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <h3 data-i18n="skills_core">Systems & Operations</h3>
+          <ul class="list">
+            <li><span>✓</span><span data-i18n="s1">Windows OS, Active Directory, Microsoft 365</span></li>
+            <li><span>✓</span><span data-i18n="s2">LAN configuration, routers, switches, firewalls, structured cabling</span></li>
+            <li><span>✓</span><span data-i18n="s3">Hardware and peripherals maintenance, printer and POS support</span></li>
+            <li><span>✓</span><span data-i18n="s4">Server monitoring, backup management, performance checks</span></li>
+            <li><span>✓</span><span data-i18n="s5">Incident documentation and ticket handling</span></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="skills_soft">Enterprise, Security & Development</h3>
+          <ul class="list">
+            <li><span>✓</span><span data-i18n="p1">ERP platforms, Odoo CRM, Excel reporting, POS systems</span></li>
+            <li><span>✓</span><span data-i18n="p2">CCTV installation, surveillance monitoring, access control</span></li>
+            <li><span>✓</span><span data-i18n="p3">Kotlin, Android SDK, Jetpack Compose, Firebase</span></li>
+            <li><span>✓</span><span data-i18n="p4">PostgreSQL, REST APIs, Git, GitHub</span></li>
+            <li><span>✓</span><span data-i18n="p5">Microsoft Office, TeamViewer, AnyDesk</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programming">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="prog_title">Experience & Projects</h2>
+        <p data-i18n="prog_sub">Professional roles and selected personal project.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <img src="programming.png" alt="BUSIGO">
+          <h3 data-i18n="proj1_t">BUSIGO Transportation System</h3>
+          <p data-i18n="proj1_b">Smart bus booking and management platform with mobile app, admin dashboards, backend APIs, and QR e-ticketing.</p>
+          <a class="btn mini-action" href="busigo.html" data-i18n="proj1_btn">View Full Project</a>
+        </div>
+        <div class="card">
+          <img src="servers.png" alt="Clinic system">
+          <h3 data-i18n="proj2_t">Al-Bara'ah Specialized Hospital (2019-2022)</h3>
+          <p data-i18n="proj2_b">IT Engineer & Help Desk: hospital infrastructure/ERP support, CCTV monitoring, backups, and uptime operations.</p>
+        </div>
+        <div class="card">
+          <img src="network.png" alt="Automation">
+          <h3 data-i18n="proj3_t">BUSI-GO Android Project</h3>
+          <p data-i18n="proj3_b">Built with Kotlin & Jetpack Compose, MVVM, Firebase Auth/FCM, multi-tenant architecture, and QR e-tickets.</p>
+        </div>
+        <div class="card">
+          <img src="servers.png" alt="Sadeem Website">
+          <h3 data-i18n="proj4_t">Sadeem Foundation Website</h3>
+          <p data-i18n="proj4_b">Corporate profile website developed for an organization to present services, identity, and contact channels clearly.</p>
+          <a class="btn mini-action" href="https://mustafaabdelkhair97-bot.github.io/sadeem-website/" target="_blank" rel="noopener noreferrer" data-i18n="proj4_btn">Visit Website</a>
+        </div>
+        <div class="card">
+          <img src="network.png" alt="Corporate Website Project">
+          <h3 data-i18n="proj5_t">Ibdaa Aladaa Website</h3>
+          <p data-i18n="proj5_b">Business website delivered for an organization with a clean layout, service sections, and clear contact flow.</p>
+          <a class="btn mini-action" href="https://wddpadyg.b12sites.com/index" target="_blank" rel="noopener noreferrer" data-i18n="proj5_btn">Visit Website</a>
+        </div>
+      </div>
+
+      <p class="hint" data-i18n="prog_hint">
+        Includes: Google IT Support, IT Security, Networking Fundamentals, AI on Azure, Ethical Hacking, and Advanced English courses.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="contact_title">Contact</h2>
+        <p data-i18n="contact_sub">Direct contact details and profile links.</p>
+      </div>
+
+      <div class="contact">
+        <div class="panel">
+          <h3 data-i18n="contact_get">Get in touch</h3>
+          <div style="display:grid;gap:10px;margin-top:12px;">
+            <a class="link" href="mailto:mustafa.abdelkhair97@gmail.com"><span>📧 <span data-i18n="email">Email</span></span><span class="contact-value">mustafa.abdelkhair97@gmail.com</span></a>
+            <a class="link" href="tel:+971503644256"><span>📞 <span data-i18n="phone">Phone</span></span><span class="contact-value">+971 50 364 4256</span></a>
+            <a class="link" href="https://linkedin.com/in/mustafa-ali-bilal-abdelkhair-400406218" target="_blank" rel="noopener"><span>💼 <span data-i18n="linkedin">LinkedIn</span></span><span data-i18n="open_profile">Open profile</span></a>
+          </div>
+          <p class="hint" data-i18n="contact_hint">Location: Dubai, UAE | Full-time eligible under valid UAE residence visa.</p>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="contact_note_t">Education & Languages</h3>
+          <p style="color:var(--muted);line-height:1.75;margin-top:10px;" data-i18n="contact_note_b">
+            Bachelor's Degree in Information Technology (University of Kassala, 2024). Arabic: Native. English: Fluent.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="footer">© 2026 Mustafa Ali Bilal Abdelkhair | All Rights Reserved</span>
+  </footer>
+
+<script>
+  const i18n = {
+    en: {
+      name: "Mustafa Ali Bilal Abdelkhair",
+      tag: "IT Support | Network | Data Center | Security | Android",
+      nav_expertise: "Core Competencies",
+      nav_skills: "Skills",
+      nav_programming: "Experience",
+      nav_contact: "Contact",
+      cta_contact: "Contact",
+      kicker: "Dubai, UAE | Valid UAE Work Eligibility | Arabic & English",
+      hero_title: "Versatile IT Professional<br/>with 4+ years of practical experience.",
+      hero_sub: "IT support, network infrastructure, data center operations, ERP systems, and security technologies. Proven ability to maintain enterprise environments and support mission-critical systems.",
+      cta_view: "View Core Competencies",
+      cta_projects: "View Experience",
+      pill_location: "📍 Dubai, UAE",
+      pill_mode: "🛠️ IT Support Specialist",
+      pill_fast: "🔐 Infrastructure & Security Focus",
+      side_title: "Professional Summary",
+      side_sub: "Experienced across healthcare and corporate environments with strong technical execution.",
+      q1_t: "IT Support & Help Desk", q1_b: "Incident handling, troubleshooting, installations, ticket-based support.",
+      q2_t: "Networks & Infrastructure", q2_b: "LAN configuration, routers, switches, firewalls, structured cabling.",
+      q3_t: "Data Center & Security", q3_b: "Server monitoring, backups, CCTV and access control operations.",
+      q4_t: "Enterprise & Development", q4_b: "ERP/Odoo/POS support plus Android and backend fundamentals.",
+      exp_title: "Core Competencies",
+      exp_sub: "Practical capabilities aligned with enterprise IT operations.",
+      exp_servers_t: "Data Center Operations",
+      exp_servers_b: "Server monitoring, backup operations, and system performance checks.",
+      exp_net_t: "Network Configuration",
+      exp_net_b: "LAN troubleshooting, router/switch support, and connectivity issue resolution.",
+      exp_cctv_t: "CCTV & Security Systems",
+      exp_cctv_b: "Installation, surveillance monitoring, and access-control support.",
+      exp_prog_t: "ERP & POS Support",
+      exp_prog_b: "ERP operations, CRM data handling, and POS system support.",
+      skills_title: "Technical Skills",
+      skills_sub: "Systems, tools, and platforms used in daily operations.",
+      skills_core: "Systems & Operations",
+      skills_soft: "Enterprise, Security & Development",
+      s1: "Windows OS, Active Directory, Microsoft 365",
+      s2: "LAN configuration, routers, switches, firewalls, structured cabling",
+      s3: "Hardware and peripherals maintenance, printer and POS support",
+      s4: "Server monitoring, backup management, performance checks",
+      s5: "Incident documentation and ticket handling",
+      p1: "ERP platforms, Odoo CRM, Excel reporting, POS systems",
+      p2: "CCTV installation, surveillance monitoring, access control",
+      p3: "Kotlin, Android SDK, Jetpack Compose, Firebase",
+      p4: "PostgreSQL, REST APIs, Git, GitHub",
+      p5: "Microsoft Office, TeamViewer, AnyDesk",
+      prog_title: "Experience & Projects",
+      prog_sub: "Professional roles and selected personal project.",
+      proj1_t: "BUSIGO Transportation System",
+      proj1_b: "Smart bus booking and management platform with mobile app, admin dashboards, backend APIs, and QR e-ticketing.",
+      proj1_btn: "View Full Project",
+      proj2_t: "Al-Bara'ah Specialized Hospital (2019-2022)",
+      proj2_b: "IT Engineer & Help Desk: hospital infrastructure/ERP support, CCTV monitoring, backups, and uptime operations.",
+      proj3_t: "BUSI-GO Android Project",
+      proj3_b: "Built with Kotlin & Jetpack Compose, MVVM, Firebase Auth/FCM, multi-tenant architecture, and QR e-tickets.",
+      proj4_t: "Sadeem Foundation Website",
+      proj4_b: "Corporate profile website developed for an organization to present services, identity, and contact channels clearly.",
+      proj4_btn: "Visit Website",
+      proj5_t: "Ibdaa Aladaa Website",
+      proj5_b: "Business website delivered for an organization with a clean layout, service sections, and clear contact flow.",
+      proj5_btn: "Visit Website",
+      prog_hint: "Includes: Google IT Support, IT Security, Networking Fundamentals, AI on Azure, Ethical Hacking, and Advanced English courses.",
+      contact_title: "Contact",
+      contact_sub: "Direct contact details and profile links.",
+      contact_get: "Get in touch",
+      email: "Email",
+      phone: "Phone",
+      linkedin: "LinkedIn",
+      open_profile: "Open profile",
+      contact_hint: "Location: Dubai, UAE | Full-time eligible under valid UAE residence visa.",
+      contact_note_t: "Education & Languages",
+      contact_note_b: "Bachelor's Degree in Information Technology (University of Kassala, 2024). Arabic: Native. English: Fluent.",
+      footer: "© 2026 Mustafa Ali Bilal Abdelkhair | All Rights Reserved"
+    },
+    ar: {
+      name: "مصطفى علي بلال عبد الخير",
+      tag: "الدعم الفني | الشبكات | مراكز البيانات | الأمن | أندرويد",
+      nav_expertise: "الكفاءات الأساسية",
+      nav_skills: "المهارات",
+      nav_programming: "الخبرات",
+      nav_contact: "التواصل",
+      cta_contact: "تواصل",
+      kicker: "دبي، الإمارات | أهلية عمل سارية في الإمارات | عربي وإنجليزي",
+      hero_title: "متخصص تقنية معلومات متعدد المهارات<br/>بخبرة عملية أكثر من 4 سنوات.",
+      hero_sub: "خبرة عملية في الدعم الفني، البنية التحتية للشبكات، تشغيل مراكز البيانات، أنظمة ERP، وتقنيات الأمن. قدرة مثبتة على دعم البيئات المؤسسية والأنظمة الحيوية.",
+      cta_view: "عرض الكفاءات",
+      cta_projects: "عرض الخبرات",
+      pill_location: "📍 دبي، الإمارات",
+      pill_mode: "🛠️ أخصائي دعم تقني",
+      pill_fast: "🔐 تركيز على البنية التحتية والأمن",
+      side_title: "الملخص المهني",
+      side_sub: "خبرة في بيئات الرعاية الصحية وقطاع الأعمال مع تنفيذ تقني قوي.",
+      q1_t: "الدعم الفني ومكتب المساعدة", q1_b: "إدارة البلاغات، حل الأعطال، التثبيتات، والدعم عبر التذاكر.",
+      q2_t: "الشبكات والبنية التحتية", q2_b: "إعداد LAN، راوترات وسويتشات، جدران حماية، وتمديدات منظمة.",
+      q3_t: "مراكز البيانات والأمن", q3_b: "مراقبة السيرفرات، النسخ الاحتياطية، وأنظمة CCTV والتحكم بالدخول.",
+      q4_t: "الأنظمة المؤسسية والتطوير", q4_b: "دعم ERP/Odoo/POS مع أساسيات أندرويد والباك إند.",
+      exp_title: "الكفاءات الأساسية",
+      exp_sub: "قدرات عملية متوافقة مع متطلبات التشغيل المؤسسي.",
+      exp_servers_t: "تشغيل مراكز البيانات",
+      exp_servers_b: "مراقبة السيرفرات، إدارة النسخ الاحتياطية، وفحص الأداء.",
+      exp_net_t: "تهيئة الشبكات",
+      exp_net_b: "حل مشاكل LAN، دعم السويتشات والراوترات، ومعالجة أعطال الاتصال.",
+      exp_cctv_t: "أنظمة CCTV والأمن",
+      exp_cctv_b: "التركيب، المراقبة، ودعم أنظمة التحكم في الدخول.",
+      exp_prog_t: "دعم ERP وPOS",
+      exp_prog_b: "تشغيل أنظمة ERP، إدارة بيانات CRM، ودعم نقاط البيع.",
+      skills_title: "المهارات التقنية",
+      skills_sub: "الأنظمة والأدوات والمنصات المستخدمة يوميًا.",
+      skills_core: "الأنظمة والتشغيل",
+      skills_soft: "المؤسسات والأمن والتطوير",
+      s1: "Windows OS وActive Directory وMicrosoft 365",
+      s2: "تهيئة LAN، راوترات، سويتشات، جدران حماية، وتمديدات مهيكلة",
+      s3: "صيانة الأجهزة والملحقات، ودعم الطابعات ونقاط البيع",
+      s4: "مراقبة السيرفرات، إدارة النسخ الاحتياطية، وفحص الأداء",
+      s5: "توثيق الحوادث والتعامل مع التذاكر",
+      p1: "منصات ERP، Odoo CRM، تقارير Excel، وأنظمة POS",
+      p2: "تركيب CCTV، المراقبة، وأنظمة التحكم بالدخول",
+      p3: "Kotlin وAndroid SDK وJetpack Compose وFirebase",
+      p4: "PostgreSQL وREST APIs وGit وGitHub",
+      p5: "Microsoft Office وTeamViewer وAnyDesk",
+      prog_title: "الخبرات والمشاريع",
+      prog_sub: "الخبرات المهنية ومشروع شخصي مختار.",
+      proj1_t: "نظام BUSIGO للنقل",
+      proj1_b: "منصة ذكية لحجز وإدارة النقل بالحافلات عبر تطبيقات موبايل ولوحات إدارة وواجهات API وتذاكر QR.",
+      proj1_btn: "عرض المشروع كامل",
+      proj2_t: "Al-Bara'ah Specialized Hospital (2019-2022)",
+      proj2_b: "مهندس تقنية معلومات ومكتب مساعدة: دعم بنية المستشفى وERP، مراقبة CCTV، نسخ احتياطي، وضمان الاستمرارية.",
+      proj3_t: "مشروع BUSI-GO أندرويد",
+      proj3_b: "تم تطويره بـKotlin وJetpack Compose ومعمارية MVVM وFirebase Auth/FCM وبنية متعددة الشركات وتذاكر QR.",
+      proj4_t: "موقع مؤسسة سديم",
+      proj4_b: "موقع تعريفي لمؤسسة يعرض الخدمات والهوية المؤسسية ووسائل التواصل بشكل واضح.",
+      proj4_btn: "زيارة الموقع",
+      proj5_t: "موقع إبداع الأداء",
+      proj5_b: "موقع أعمال تم تنفيذه لمؤسسة بتصميم نظيف وأقسام خدمات ومسار تواصل واضح.",
+      proj5_btn: "زيارة الموقع",
+      prog_hint: "يشمل شهادات: Google IT Support وIT Security وNetworking Fundamentals وAI on Azure وEthical Hacking ودورات لغة إنجليزية متقدمة.",
+      contact_title: "التواصل",
+      contact_sub: "بيانات التواصل المباشرة وروابط الحسابات.",
+      contact_get: "تواصل معي",
+      email: "البريد",
+      phone: "الهاتف",
+      linkedin: "LinkedIn",
+      open_profile: "فتح الحساب",
+      contact_hint: "الموقع: دبي، الإمارات | مؤهل للعمل بدوام كامل بإقامة إماراتية سارية.",
+      contact_note_t: "التعليم واللغات",
+      contact_note_b: "بكالوريوس تقنية المعلومات (جامعة كسلا، 2024). العربية: لغة أم. الإنجليزية: بطلاقة.",
+      footer: "© 2026 مصطفى علي بلال عبد الخير | جميع الحقوق محفوظة"
+    }
+  };
+
+  function setLang(lang){
+    const dict = i18n[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+      const key = el.getAttribute("data-i18n");
+      if(dict[key] !== undefined){
+        el.innerHTML = dict[key];
+      }
+    });
+
+    const isAR = lang === "ar";
+    document.documentElement.lang = isAR ? "ar" : "en";
+    document.documentElement.dir = isAR ? "rtl" : "ltr";
+    document.body.setAttribute("dir", isAR ? "rtl" : "ltr");
+
+    document.getElementById("btnEN").classList.toggle("active", !isAR);
+    document.getElementById("btnAR").classList.toggle("active", isAR);
+  }
+
+  document.getElementById("btnEN").addEventListener("click", ()=>setLang("en"));
+  document.getElementById("btnAR").addEventListener("click", ()=>setLang("ar"));
+</script>
+
+</body>
+</html>
